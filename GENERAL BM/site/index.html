@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passeios de fronteira · Gerador de vídeo</title><meta name="description" content="Passeios de fronteira da ALEA: trajetórias múltiplas e vídeos com tempo na origem e instante da morte."><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="#">◌ &nbsp; BROWNIAN LAB</a><span>BOUNDARY WALKS / ALEA</span></header>
+<main><div class="eyebrow">GERADOR DE TRAJETÓRIAS</div><h1>Configure aqui. <em>Baixe só o vídeo.</em></h1><p class="lead">Cada execução gera trajetórias novas com aleatoriedade sorteada automaticamente. O vídeo exporta a simulação exibida, com legendas em inglês e sem os controles.</p>
+<div class="workspace"><aside><div class="sectiontitle">01 / PASSEIO</div>
+<div class="pair"><label>α · expoente da morte<input id="alpha" type="number" min="0" step="any" value="2" required></label><label>β · expoente da saída<input id="beta" type="number" min="0" step="any" value="1" required></label></div>
+<div class="pair"><label>A · morte<input id="A" type="number" min="0.001" step="any" value="0.65" required></label><label>B · saída do zero<input id="B" type="number" min="0.001" step="any" value="1.3" required></label></div>
+<label>N · resolução<input id="N" type="number" min="2" step="1" value="180" required></label>
+<div class="pair"><label>T · horizonte<input id="T" type="number" min="0.001" step="any" value="8" required></label><label>x₀ · início<input id="x0" type="number" min="0" step="any" value="0.5" required></label></div>
+<label>Trajetórias<input id="count" type="number" min="1" max="12" step="1" value="5" required></label><p class="hint">Uma nova simulação é sorteada ao abrir esta página e a cada clique em gerar.</p>
+<button id="generate" class="primary">Gerar novas trajetórias ↗</button><p id="error" role="alert"></p><p id="rates" class="hint"></p>
+<div class="sectiontitle">02 / REPRODUÇÃO E ARQUIVOS</div><div class="pair"><button id="play">Ⅱ Pausar</button><button id="reset">↺ Início</button></div>
+<label>Duração do vídeo · segundos<input id="duration" type="number" min="4" max="180" step="1" value="30" required></label>
+<label>Qualidade e tamanho do vídeo<select id="profile"><option value="leve" selected>Leve para site · 720p / 60 fps</option><option value="menor">Menor arquivo · 720p / 30 fps</option><option value="alta">Alta qualidade · 1080p / 60 fps</option></select></label>
+<button id="png">↓ Imagem final PNG</button><button id="record">● Exportar vídeo destas trajetórias</button><p id="recordstate" class="hint" role="status"></p><a id="downloadVideo" class="download" hidden download>Baixar vídeo final</a>
+<button id="csv">↓ Resumo por trajetória CSV</button><button id="config">↓ Parâmetros e resultados JSON</button>
+<p id="formatHint" class="hint"></p></aside>
+<article><div class="charthead"><span class="eyebrow">APENAS AS TRAJETÓRIAS E A LEGENDA NO ARQUIVO FINAL</span><span id="regimeBadge" class="badge">Mixed · α = 2 β = 1</span></div>
+<canvas id="chart" width="1280" height="720" role="img" aria-label="Trajetórias e legenda individual com passos, tempo na origem e morte"></canvas>
+<div class="timeline"><span id="clock">t = 0</span><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Tempo de reprodução"><span id="end">8</span></div>
+<p class="hint"><b>Total steps</b>: todos os passos realizados, incluindo as esperas; congela na morte. <b>Local time at 0</b>: quantidade de visitas ao zero, segundo Lₘ(0) na ALEA. <b>Zero-hold steps</b>: quantidade de transições 0 → 0. <b>Death step</b>: passo da morte; “alive” indica que ela ainda não ocorreu no tempo mostrado.</p>
+<p id="summary" class="hint" aria-live="polite"></p>
+</article></div>
+<details class="explanation"><summary>Como os passos no zero são contados?</summary><p>A cada passo, se o passeio está no interior, ele salta para a esquerda ou para a direita. No zero, ele pode sair, morrer ou permanecer parado. O contador de permanências (Zero-hold steps) aumenta apenas na transição 0 → 0.</p><p>Na definição da ALEA, Lₘ(0) = Σₖ₌₀ᵐ 1{Xₖ = 0}, cada índice em que Xₖ = 0 é contado: isso inclui a chegada ao zero e os passos de espera. É por isso que os dois contadores podem diferir. O vídeo usa contagens inteiras, sem converter o tempo local em duração reescalada.</p><p id="coeff" class="hint"></p><p>A bolinha tem halo e interpolação visual entre passos. Os contadores e os dados exportados usam o passeio discreto, sem suavização. A saída leve usa compressão e não contém áudio.</p><p>Para colocar no seu site, use o MP4 gerado, ou incorpore apenas esse arquivo com uma tag &lt;video&gt;. Esta página é o gerador.</p></details></main><footer>BOUNDARY RANDOM WALKS <span>Página estática · pronta para GitHub Pages</span></footer>
+<script src="engine.js"></script><script src="draw.js"></script><script src="app.js"></script></body></html>
